@@ -1,0 +1,35 @@
+<div class="container">
+  <h2>Demand Forecast Dashboard</h2>
+
+  <div class="card">
+    <label>Product ID</label>
+    <select [(ngModel)]="selectedProduct">
+      <option *ngFor="let product of products" [value]="product">
+        {{ product }}
+      </option>
+    </select>
+
+    <label>Price</label>
+    <input type="number" [(ngModel)]="price" />
+
+    <label>
+      <input type="checkbox" [(ngModel)]="promotion" />
+      Promotion Active
+    </label>
+
+    <button (click)="predict()" [disabled]="loading">
+      {{ loading ? 'Predicting...' : 'Predict' }}
+    </button>
+  </div>
+
+  <div *ngIf="result$ | async as result">
+    <h3>Prediction Result</h3>
+      <p><strong>Forecast:</strong> {{ result.prediction }}</p>
+      <p><strong>Confidence:</strong> {{ result.confidence }}</p>
+      <p><strong>Model Version:</strong> {{ result.model_version }}</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+</div>
