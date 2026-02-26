@@ -1,0 +1,12 @@
+
+services:
+
+  frontend:
+    build: ./angular-demo
+    ports:
+      - "80:80"
+
+  backend:
+    build: ./ml-backend
+    ports:
+      - "8000:8000"
